@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黃海潮｜個人網站</title>
+<meta name="description" content="黃海潮 Eric Huang，AI 應用顧問與企業講師、AI for Taiwan 副理事長。提供生成式 AI、AI 辦公效率與數據分析的企業內訓、講座與顧問服務。">
+<meta property="og:description" content="黃海潮 Eric Huang，AI 應用顧問與企業講師、AI for Taiwan 副理事長。提供生成式 AI、AI 辦公效率與數據分析的企業內訓、講座與顧問服務。">
+<meta property="og:title" content="黃海潮">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== 顏色與字體：想換色只要改這裡 ===== */
+  :root {
+    color-scheme: light;
+    --paper: #ffffff;
+    --mist: #eff5f8;
+    --ink: #0c2a42;
+    --muted: #4b6477;
+    --line: #cfdde5;
+    --tide: #08709b;
+    --tide-deep: #06577a;
+    --serif: "Noto Serif TC", "PMingLiU", serif;
+    --sans: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    --gutter: clamp(20px, 5vw, 72px);
+    --space: clamp(72px, 11vw, 136px);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { background: var(--paper); color: var(--ink); font: 400 17px/1.9 var(--sans); }
+  a { color: inherit; }
+  ul, ol, dl { padding: 0; list-style: none; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 700; line-height: 1.4; text-wrap: balance; }
+  h2 { font-size: clamp(28px, 3.6vw, 42px); }
+  h3 { font-size: 22px; }
+  :focus-visible { outline: 3px solid var(--tide); outline-offset: 4px; }
+  .wrap { max-width: 1160px; margin-inline: auto; padding-inline: var(--gutter); }
+  section { padding-block: var(--space); }
+
+  /* ===== 導覽列 ===== */
+  header { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 24px; }
+  .brand { font: 700 20px var(--serif); text-decoration: none; display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; }
+  .brand img { height: 36px; width: auto; }
+  nav { display: flex; gap: 28px; font-size: 15px; }
+  nav a { text-decoration: none; padding-block: 10px; white-space: nowrap; }
+  nav a:hover { color: var(--tide); }
+
+  /* ===== 主視覺 ===== */
+  .hero { position: relative; padding: 0; overflow: hidden; min-height: min(780px, calc(100svh - 65px)); display: grid; }
+  .hero canvas { position: absolute; inset: auto 0 0; width: 100%; height: 46%; }
+  .hero .wrap { position: relative; width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 40px;
+                padding-block: clamp(48px, 8vh, 96px) 0; align-items: start; }
+  .hero h1 { grid-column: 2; grid-row: 1; writing-mode: vertical-rl; font-size: clamp(88px, 17vh, 152px);
+             line-height: 1.1; letter-spacing: .06em; }
+  .pitch { max-width: 560px; padding-top: 12px; }
+  .pitch .line { font: 500 clamp(25px, 3vw, 38px)/1.65 var(--serif); text-wrap: balance; }
+  .pitch .line span { display: inline-block; }
+  .pitch .sub { margin-top: 20px; color: var(--muted); max-width: 30em; }
+  .btn { display: inline-block; margin-top: 32px; padding: 13px 30px; background: var(--tide); color: #fff;
+         font-weight: 500; text-decoration: none; border-radius: 4px; transition: background .2s; }
+  .btn:hover { background: var(--tide-deep); }
+
+  /* ===== 關於我 ===== */
+  .about .wrap { display: grid; grid-template-columns: minmax(220px, 340px) 1fr; gap: clamp(36px, 7vw, 96px); align-items: center; }
+  .photo { width: 100%; height: auto; display: block; background: var(--mist); }
+  .about p { margin-top: 22px; max-width: 34em; }
+
+  /* ===== 合作形式 ===== */
+  .formats { padding-top: 0; }
+  .cards { margin-top: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px clamp(24px, 3vw, 40px); }
+  .cards img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--mist); }
+  .cards h3 { margin-top: 20px; }
+  .cards p { margin-top: 8px; color: var(--muted); font-size: 16px; }
+
+  /* ===== 授課主題 ===== */
+  .work { background: var(--mist); }
+  .topics { margin-top: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px clamp(28px, 4vw, 56px); }
+  .topics h3 { padding-bottom: 16px; border-bottom: 2px solid var(--tide); }
+  .topics li { padding-block: 13px; border-bottom: 1px solid var(--line); line-height: 1.7; }
+  .more { margin-top: 36px; color: var(--muted); }
+
+  /* ===== 合作單位 LOGO ===== */
+  .group { margin-top: 40px; font-size: 20px; }
+  .logos { margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+  .logos li { border: 1px solid var(--line); padding: 18px 12px 14px; text-align: center; font-size: 15px; line-height: 1.5; }
+  .logos .slot { height: 76px; margin-bottom: 12px; display: grid; place-items: center; }
+  .logos .slot.empty { border: 2px dashed #c98a1b; background: #fff6e2; color: #6b4806; font-size: 14px; }
+  .logos .name-only { display: grid; place-items: center; font-size: 17px; font-weight: 500; }
+  .logos img { max-width: 100%; height: 76px; object-fit: contain; }
+
+  /* ===== 經歷 ===== */
+  .record { padding-top: 0; }
+  .record .wrap { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; gap: 48px clamp(40px, 7vw, 96px); }
+  .record h2 { grid-column: 1 / -1; }
+  .past { grid-column: 2; grid-row: 2 / span 2; }
+  .record .minor { font-size: 15px; color: var(--muted); }
+  .minor h3 { font-size: 18px; color: var(--ink); }
+  .list { margin-top: 16px; }
+  .list li { padding-block: 14px; border-top: 1px solid var(--line); line-height: 1.7; }
+  .list b { display: block; font-weight: 700; }
+  .list span { color: var(--muted); }
+  .list a { color: var(--tide); }
+
+  /* ===== 合作流程 ===== */
+  .process { padding-top: 0; }
+  .steps { margin-top: 44px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; counter-reset: s; }
+  .steps li { counter-increment: s; border-top: 3px solid var(--tide); padding-top: 18px; }
+  .steps h3::before { content: counter(s) ". "; color: var(--tide); }
+  .steps p { margin-top: 8px; font-size: 16px; color: var(--muted); }
+
+  /* ===== 聯絡 ===== */
+  .contact { background: var(--ink); color: #fff; }
+  .contact .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: end; }
+  .contact p { margin-top: 18px; color: #c9dae5; max-width: 30em; }
+  .mail { font: 500 clamp(21px, 2.3vw, 28px)/1.5 var(--serif); text-underline-offset: 8px; text-decoration-thickness: 1px; }
+  .ways { justify-self: end; display: grid; gap: 24px; justify-items: start; }
+  .line-oa { display: inline-flex; align-items: center; gap: 16px; font-weight: 500; text-decoration: none; }
+  .line-oa:hover { text-decoration: underline; text-underline-offset: 6px; }
+  .mail:hover { color: #9fd3ea; }
+  .contact :focus-visible { outline-color: #fff; }
+  footer .wrap { display: flex; align-items: center; gap: 14px; }
+  footer p { line-height: 1.7; }
+  footer span { display: inline-block; margin-right: 8px; }
+  footer img { height: 32px; width: auto; }
+  footer { position: relative; margin-top: -1px; background: var(--ink); color: #9fb7c6; font-size: 14px; padding-block: 0 32px; }
+
+  @media (max-width: 800px) {
+    body { font-size: 16px; }
+    nav a:not(:last-child) { display: none; }
+    .hero h1 { font-size: clamp(60px, 19vw, 96px); }
+    .hero .wrap { gap: 20px; padding-top: 40px; }
+    .hero { min-height: min(700px, calc(100svh - 65px)); }
+    .hero canvas { height: 27%; }
+    .pitch { padding-top: 4px; }
+    .about .wrap, .record .wrap, .contact .wrap, .topics, .cards { grid-template-columns: 1fr; }
+    .ways { justify-self: start; }
+    .past { grid-column: auto; grid-row: auto; }
+    .record .wrap { grid-template-rows: none; gap: 40px; }
+    .logos { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .photo { max-width: 280px; }
+    .steps { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) { .steps { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="logo-blue.png" alt="">黃海潮</a>
+    <nav aria-label="主選單">
+      <a href="#about">關於我</a>
+      <a href="#topics">授課主題</a>
+      <a href="#partners">合作單位</a>
+      <a href="#record">經歷</a>
+      <a href="#contact">洽談合作</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 1. 主視覺 -->
+  <section class="hero">
+    <canvas id="tide" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h1>黃海潮</h1>
+      <div class="pitch">
+        <p class="line"><span>用 AI 改變工作流程</span><br><span>培養資料洞察力</span><span>與商業敏感度</span></p>
+        <p class="sub">黃海潮 Eric Huang，現任 AI for Taiwan 副理事長、AI 應用顧問與企業講師，經歷橫跨精品零售、科技業、金融業、電商及 FMCG 等不同產業。專長為透過 AI 優化既有工作流程，並更有效地領導團隊。</p>
+        <a class="btn" href="#contact">洽談合作</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 關於我 -->
+  <section class="about" id="about">
+    <div class="wrap">
+      <!-- 照片讀取同一資料夾的 photo.jpg；找不到時才改用 HackMD 的網址 -->
+      <img class="photo" src="photo.jpg" onerror="this.onerror=null;this.src='https://ppt.cc/fD6pDx@.jpg'" width="800" height="800" alt="黃海潮的形象照">
+      <div>
+        <h2>關於我</h2>
+        <p>我畢業於國立臺灣大學商學研究所（MBA）與統計碩士學位學程，具備 AI 與大數據的知識與技術，並專注於工作現場的實務應用。比起鑽研技術，我更在意數據能不能幫人做出更好的決策。</p>
+        <p>我的演講與授課主題涵蓋生成式 AI 應用、AI 辦公效率、AI 行銷、Python 與 R 程式設計，以及資料視覺化。至今已與多家企業、政府機關及教育機構長期合作。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 合作形式：圖片放在 images 資料夾，要換圖用同樣檔名覆蓋即可 -->
+  <section class="formats" id="formats">
+    <div class="wrap">
+      <h2>合作形式</h2>
+      <div class="cards">
+        <div>
+          <img src="images/workshop.webp" width="1086" height="724" loading="lazy" alt="學員分組圍坐，用筆電一起實作">
+          <h3>AI 實戰工作坊</h3>
+          <p>帶著筆電分組動手做，從自己工作上的任務開始練習，當場完成可以使用的成果。</p>
+        </div>
+        <div>
+          <img src="images/training.webp" width="1705" height="960" loading="lazy" alt="黃海潮在教室前方授課，學員使用筆電跟著操作">
+          <h3>AI 教育訓練</h3>
+          <p>依團隊的工作需求安排課程，從工具操作到流程應用，讓同事學會把 AI 用在日常工作。</p>
+        </div>
+        <div>
+          <img src="images/talk.webp" width="1477" height="1108" loading="lazy" alt="黃海潮在階梯教室演講，投影幕顯示「數位時代需具備之素養」">
+          <h3>AI 趨勢講座</h3>
+          <p>用容易理解的案例說明 AI 的發展與影響，適合想快速建立共同認識的企業、機關與學校。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 授課主題 -->
+  <section class="work" id="topics">
+    <div class="wrap">
+      <h2>授課主題</h2>
+      <div class="topics">
+        <div>
+          <h3>生成式 AI 實戰應用</h3>
+          <ul>
+            <li>ChatGPT、Gemini、Claude 基礎入門</li>
+            <li>生成式 AI 的商業應用</li>
+            <li>生成式 AI 的生活運用</li>
+          </ul>
+        </div>
+        <div>
+          <h3>AI 與辦公效率</h3>
+          <ul>
+            <li>AI x Excel 辦公應用實戰</li>
+            <li>用 AI 打造會互動的 HTML 簡報</li>
+            <li>Canva AI 簡報設計</li>
+            <li>AI Agent 與辦公室流程再造</li>
+            <li>AI x Excel VBA 自動化</li>
+          </ul>
+        </div>
+        <div>
+          <h3>程式設計與數據分析</h3>
+          <ul>
+            <li>商業統計模型</li>
+            <li>Python 程式應用實戰</li>
+            <li>R 語言與資料科學入門</li>
+            <li>AI 與資料視覺化</li>
+          </ul>
+        </div>
+      </div>
+      <p class="more">還有 AI 行銷、Notion 專案管理、零售業管理等更多主題，歡迎來信討論。</p>
+    </div>
+  </section>
+
+  <!-- 4. 合作單位：LOGO 圖檔放進 logos 資料夾，檔名與單位名稱完全相同（例如 logos/國立臺灣大學.png），就會自動顯示 -->
+  <section id="partners">
+    <div class="wrap">
+      <h2>合作單位</h2>
+      <h3 class="group">企業</h3>
+      <ul class="logos">
+          <li>台北富邦銀行</li>
+          <li>台灣菸酒公司</li>
+          <li>力躍運動</li>
+      </ul>
+      <h3 class="group">政府機關</h3>
+      <ul class="logos">
+          <li>勞動部勞動力發展署</li>
+          <li>臺北市政府</li>
+          <li>新北市政府衛生局</li>
+          <li>新北市工商發展投資策進會</li>
+          <li>新北市政府就業服務處</li>
+          <li>經濟部經貿人員培訓所</li>
+          <li>宜蘭縣政府</li>
+          <li>賈桃樂學習主題館</li>
+      </ul>
+      <h3 class="group">學術機構</h3>
+      <ul class="logos">
+          <li>國立臺灣大學</li>
+          <li>國立政治大學</li>
+          <li>國立臺北大學</li>
+          <li>國立臺北教育大學</li>
+          <li>國立體育大學</li>
+          <li>臺北醫學大學</li>
+          <li>臺北市立大學</li>
+          <li>東吳大學</li>
+          <li>南華大學</li>
+          <li>中原大學</li>
+          <li>健行科技大學</li>
+          <li>長庚科技大學</li>
+          <li>私立復興實驗高中</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. 經歷 -->
+  <section class="record" id="record">
+    <div class="wrap">
+      <h2>經歷</h2>
+      <div class="now">
+        <h3>現職</h3>
+        <ul class="list">
+          <li><b>AI for Taiwan</b><span>副理事長</span></li>
+          <li><b>Louis Vuitton</b><span>團隊經理暨資料與洞察分析師</span></li>
+          <li><b>AI 應用顧問與企業講師</b></li>
+        </ul>
+      </div>
+      <div class="past">
+        <h3>過往經歷</h3>
+        <ul class="list">
+          <li><b>Infineon Technologies</b><span>Customer Logistic Management</span></li>
+          <li><b>Abbott</b><span>Sales Force Effectiveness</span></li>
+          <li><b>FunNow</b><span>Business Development</span></li>
+          <li><b>元大證券</b><span>綜合企劃部</span></li>
+          <li><b>Taiwan Marketing Research</b><span>資料科學實習</span></li>
+        </ul>
+      </div>
+      <div class="school">
+        <h3>學歷</h3>
+        <ul class="list">
+          <li><b>國立臺灣大學</b><span>統計碩士學位學程<br>商學研究所碩士（MBA）<br>經濟學系<br>數量財務學程</span></li>
+        </ul>
+      </div>
+      <div class="minor">
+        <h3>獎項</h3>
+        <ul class="list">
+          <li><a href="https://tassm.org.tw/#/news/128">臺灣體育運動管理學會優秀論文獎</a>，優秀佳作獎（2023）</li>
+          <li>TAA 校園創意提案競賽，第二名（2020）</li>
+        </ul>
+      </div>
+      <div class="minor">
+        <h3>學術論文</h3>
+        <ul class="list">
+          <li>黃海潮、陳郁蕙、王瓊霞、黃致豪（2024）。應用機器學習方法分析中華職棒投手之期望失壘表現。臺灣體育運動管理學報，24(2)，251-288。</li>
+          <li>黃海潮（2023）。考量服務品質與市場規模在不同合約機制下之研究——以雙邊獨佔平台為例。國立臺灣大學商學研究所。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 合作流程 -->
+  <section class="process">
+    <div class="wrap">
+      <h2>合作怎麼進行</h2>
+      <ol class="steps">
+        <li><h3>聯絡</h3><p>來信告訴我你的需求、對象和希望的時間。</p></li>
+        <li><h3>討論</h3><p>了解團隊現況，一起確認想解決的問題。</p></li>
+        <li><h3>提案</h3><p>提供課程大綱或顧問規劃，確認時程與費用。</p></li>
+        <li><h3>執行</h3><p>進行課程或顧問合作，並依現場狀況調整。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 7. 聯絡 -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div>
+        <h2>有想法，就來聊聊</h2>
+        <p>企業內訓、講座、AI 顧問或其他合作邀約，歡迎來信。來信時附上主題、對象、人數和希望的日期，我可以更快回覆你。</p>
+      </div>
+      <div class="ways">
+        <a class="mail" href="mailto:seawave@ai4taiwan.org.tw?subject=%E5%90%88%E4%BD%9C%E9%82%80%E7%B4%84">seawave@<wbr>ai4taiwan.org.tw</a>
+        <!-- LINE 圖示為官方原檔 line.png，依規範不可改色或變形 -->
+        <a class="line-oa" href="https://lin.ee/Py4qMua" target="_blank" rel="noopener"><img src="line.png" width="44" height="44" alt="">加入 LINE 官方帳號</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><img src="logo-white.png" alt=""><p><span>© 黃海潮</span> <span>AI for Taiwan</span> <span>台灣人工智慧實務應用推廣協會</span></p></div></footer>
+
+<script>
+// 合作單位 LOGO：依單位名稱到 logos 資料夾找圖（svg、png、jpg、webp），找不到時，在自己電腦上顯示「待放 LOGO」，公開網站上只顯示單位名稱
+const isLocal = ['', 'localhost', '127.0.0.1'].includes(location.hostname);
+document.querySelectorAll('.logos li').forEach(li => {
+  const name = li.textContent.trim(), types = ['svg', 'png', 'jpg', 'webp'];
+  const slot = document.createElement('div');
+  slot.className = isLocal ? 'slot empty' : 'slot';
+  slot.textContent = isLocal ? '待放 LOGO' : '';
+  li.prepend(slot);
+  const img = new Image();
+  img.alt = '';
+  let i = 0;
+  const next = () => {
+    if (i < types.length) img.src = `logos/${encodeURIComponent(name)}.${types[i++]}`;
+    else if (!isLocal) { slot.remove(); li.classList.add('name-only'); }
+  };
+  img.onload = () => { slot.className = 'slot'; slot.replaceChildren(img); };
+  img.onerror = next;
+  next();
+});
+
+// 主視覺的潮汐線條：越靠近下方，線距越寬、起伏越大
+(() => {
+  const c = document.getElementById('tide'), g = c.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const LINES = 15;
+  let w, h, visible = true, raf = 0;
+
+  function draw(ms) {
+    const t = ms / 1000;
+    g.clearRect(0, 0, w, h);
+    for (let i = 0; i < LINES; i++) {
+      const d = i / (LINES - 1);
+      const base = h * (0.12 + 0.86 * d ** 1.6);
+      const amp = 3 + 20 * d;
+      const len = 260 + 520 * d;
+      g.beginPath();
+      for (let x = 0; x <= w + 8; x += 8) {
+        const y = base
+          + Math.sin(x / len * 6.283 + t * 0.35 + i * 0.55) * amp
+          + Math.sin(x / (len * 0.43) * 6.283 - t * 0.22 + i * 0.9) * amp * 0.35;
+        x ? g.lineTo(x, y) : g.moveTo(x, y);
+      }
+      g.strokeStyle = `rgba(8,112,155,${0.22 + 0.5 * d})`;
+      g.lineWidth = 0.8 + 1.4 * d;
+      g.stroke();
+    }
+  }
+  function loop(ms) { draw(ms); raf = visible && !still.matches ? requestAnimationFrame(loop) : 0; }
+  function start() { if (!raf) raf = requestAnimationFrame(loop); }
+  function size() {
+    const r = Math.min(devicePixelRatio || 1, 2);
+    w = c.clientWidth; h = c.clientHeight;
+    c.width = w * r; c.height = h * r;
+    g.setTransform(r, 0, 0, r, 0, 0);
+    draw(performance.now());
+  }
+  new ResizeObserver(size).observe(c);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); }).observe(c);
+  still.addEventListener('change', start);
+})();
+</script>
+</body>
+</html>
